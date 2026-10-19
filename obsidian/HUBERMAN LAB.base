@@ -1,0 +1,126 @@
+filters:
+  and:
+    - file.hasTag("huberman-lab")
+    - file.ext == "md"
+properties:
+  episode:
+    displayName: "#"
+  guest:
+    displayName: Guest
+  solo:
+    displayName: Solo
+  kind:
+    displayName: Kind
+  title:
+    displayName: Topic
+  topics:
+    displayName: Main Topics
+  protocols:
+    displayName: Protocols
+  series:
+    displayName: Series
+  date:
+    displayName: Date
+  tags:
+    displayName: Tags
+  youtube:
+    displayName: Link
+views:
+  - type: table
+    name: All Episodes
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - episode
+      - guest
+      - title
+      - topics
+      - protocols
+      - kind
+      - date
+      - youtube
+    summaries:
+      episode: Filled
+  - type: table
+    name: By kind
+    groupBy:
+      property: kind
+      direction: ASC
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - episode
+      - guest
+      - title
+      - topics
+      - date
+      - youtube
+  - type: table
+    name: Solo only
+    filters: solo == true
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - episode
+      - title
+      - topics
+      - protocols
+      - date
+      - youtube
+  - type: table
+    name: Guest episodes
+    filters: solo == false
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - episode
+      - guest
+      - title
+      - topics
+      - date
+      - youtube
+  - type: table
+    name: Guest series
+    filters: kind == "guest-series"
+    groupBy:
+      property: series
+      direction: ASC
+    sort:
+      - property: date
+        direction: ASC
+    order:
+      - episode
+      - guest
+      - title
+      - series
+      - date
+      - youtube
+  - type: table
+    name: By topic
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - episode
+      - guest
+      - title
+      - topics
+      - protocols
+      - date
+  - type: cards
+    name: Cards
+    sort:
+      - property: date
+        direction: DESC
+    order:
+      - episode
+      - guest
+      - title
+      - topics
+      - kind
+      - date
+    cardSize: 250

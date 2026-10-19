@@ -1,0 +1,52 @@
+# Episode transcripts (copyrighted content, do not distribute)
+*.md
+!README.md
+!GUIDE.md
+
+# Embeddings and index (contains full text from index_meta.json)
+index.npy
+index_meta.json
+.ep_topics.json
+
+# Graph outputs (safe: labels, keywords, titles only)
+# graph.json is committed
+# gazetteer.json is committed
+
+# Scraper manifests
+.scraped.json
+errors.json
+
+# NER cache (if using spaCy, not used in Huberman but keep for safety)
+.ner_cache.json
+
+# Downloaded models
+fastembed_cache/
+*.onnx
+
+# Generated Obsidian graph
+_graph/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.tmp
+*.log
+*.txt
+!requirements.txt

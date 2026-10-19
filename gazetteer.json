@@ -1,0 +1,38 @@
+{
+  "neurochemical": [
+    "dopamine", "serotonin", "cortisol", "acetylcholine", "adenosine", "melatonin",
+    "adrenaline", "epinephrine", "noradrenaline", "GABA", "glutamate", "endorphins",
+    "BDNF", "nerve growth factor", "NGF"
+  ],
+  "hormone": [
+    "testosterone", "estrogen", "progesterone", "thyroid", "growth hormone",
+    "insulin", "glucagon", "leptin", "ghrelin", "prolactin", "oxytocin"
+  ],
+  "compound": [
+    "magnesium threonate", "magnesium l-threonate", "alpha-GPC", "creatine",
+    "ashwagandha", "tongkat ali", "NAD+", "nicotinamide riboside", "NR",
+    "resveratrol", "quercetin", "apigenin", "L-theanine", "glycine",
+    "omega-3", "DHA", "EPA", "probiotics", "CBD", "ketones"
+  ],
+  "protocol": [
+    "NSDR", "non-sleep deep rest", "yoga nidra", "morning sunlight", "cold plunge",
+    "cold exposure", "cold water immersion", "heat exposure", "sauna",
+    "zone 2 cardio", "zone 2 training", "physiological sigh", "box breathing",
+    "4-7-8 breathing", "ultradian cycle", "ultradian rhythm", "sleep architecture",
+    "sleep pressure", "sleep latency", "REM sleep", "NREM sleep", "slow wave sleep",
+    "deep sleep", "vestibular training", "visual training", "neuromuscular efficiency",
+    "hypertrophy training", "strength training", "resistance training"
+  ],
+  "anatomy": [
+    "hippocampus", "prefrontal cortex", "vagus nerve", "anterior midcingulate cortex",
+    "AMCC", "hypothalamus", "amygdala", "thalamus", "cerebellum", "brainstem",
+    "anterior cingulate cortex", "insula", "parietal cortex", "motor cortex",
+    "sensory cortex", "visual cortex", "basal ganglia", "striatum", "nucleus accumbens"
+  ],
+  "aliases": {
+    "non-sleep deep rest": "NSDR",
+    "magnesium l-threonate": "magnesium threonate",
+    "nicotinamide riboside": "NAD+",
+    "anterior midcingulate": "AMCC"
+  }
+}

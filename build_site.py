@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""
+build_site.py - build the static playground in docs/ (served by GitHub Pages).
+
+Copies the app's static files, the graph and the map, and extracts chapter
+headings (not transcript text) from the episode files. Run after build_graph.py
+and build_map.py:  python build_site.py
+"""
+import glob, json, os, re, shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "docs")
+shutil.rmtree(OUT, ignore_errors=True)
+shutil.copytree(os.path.join(HERE, "static"), os.path.join(OUT, "static"))
+os.makedirs(os.path.join(OUT, "data"))
+for n in ("graph.json", "map.json"):
+    shutil.copy(os.path.join(HERE, n), os.path.join(OUT, "data", n))
+
+graph = json.load(open(os.path.join(HERE, "graph.json"), encoding="utf-8"))
+chap = {}
+for n in graph["nodes"]:
+    if n["type"] != "episode":
+        continue
+    lines = open(os.path.join(HERE, n["file"]), encoding="utf-8").read().split("\n")
+    for i, ln in enumerate(lines):
+        if ln.startswith("## ") and "Sponsors" not in ln:
+            ts = next((m.group(1) for nx in lines[i + 1:i + 5]
+                       if (m := re.match(r"\((\d{1,2}:\d{2}:\d{2})\)", nx.strip()))), "")
+            if ts:
+                chap.setdefault(n["episode"], []).append({"title": ln[3:].strip(), "ts": ts})
+json.dump(chap, open(os.path.join(OUT, "data", "chapters.json"), "w", encoding="utf-8"), ensure_ascii=False)
+
+html = open(os.path.join(HERE, "static", "index.html"), encoding="utf-8").read()
+html = html.replace("/static/", "static/").replace('href="/"', 'href="./"')
+html = html.replace("<head>", '<head>\n<script src="playground.js"></script>', 1)
+open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
+os.remove(os.path.join(OUT, "static", "index.html"))
+shutil.copy(os.path.join(HERE, "playground.js"), OUT)
+open(os.path.join(OUT, ".nojekyll"), "w").close()
+size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(OUT) for f in fs) / 1048576
+print(f"Wrote docs/ ({size:.1f} MB, {sum(len(v) for v in chap.values())} chapters)")
