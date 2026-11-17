@@ -21,7 +21,7 @@ Describe the idea, not a keyword. "How light timing shifts the body clock" works
 
 ### Reading the results
 
-![Passages grouped by episode](assets/ask-results.jpg)
+![Conversations grouped by episode](assets/ask-results.jpg)
 
 - **Conversations**: up to 20, best match first. Conversations from the same episode are grouped under one heading and follow the order of the video, so an episode never appears twice.
 - **Watch at 00:48:54**: opens the video at the second the conversation starts.
