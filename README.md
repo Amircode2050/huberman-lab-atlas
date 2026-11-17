@@ -103,6 +103,8 @@ To use it in your AI coding agent, place the `huberman-lab-skill` folder in your
 
 ## Credits
 
+Publicly available Huberman Podcast. The repo doesn't provide any access to copyrighted material or full transcripts to protect the right of the content owner. 
+
 Interface design uses the Black theme of the [Lantern design system](https://github.com/Amircode2050/lantern-design-system) (jet near-black ground, one gold light). Interface photography from Unsplash (free licence). Typefaces Space Grotesk, Inter and JetBrains Mono (SIL Open Font License).
 
 ## License
