@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Huberman Lab Atlas</title>
-<meta name="description" content="A private, offline search engine and knowledge graph over every Huberman Lab episode.">
+<meta name="description" content="An offline search engine built on a knowledge graph of every Huberman Lab episode.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23012320'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffd070'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="static/fonts.css">
 <link rel="stylesheet" href="static/tokens.css">
@@ -324,7 +324,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
       <div class="art" aria-hidden="true"><img src="static/photos/hero.jpg" alt=""></div>
       <div class="wrap"><div class="copy">
         <h1>What do you want to know?</h1>
-        <p class="answer">Ask in plain language. Every answer links to the second it was said.</p>
+        <p class="answer">Ask in plain language. Every answer opens the video at the second it discusses your topic.</p>
         <form class="ask" id="ask-form" role="search">
           <label class="sr" for="q">Question</label>
           <input id="q" type="search" autocomplete="off" placeholder="How does morning sunlight affect sleep?" enterkeyhint="search">
@@ -342,7 +342,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 
   <section class="view" id="v-topics" hidden aria-labelledby="t-topics"><div class="wrap">
     <div class="head"><h2>What is the corpus about?</h2>
-      <p>Twelve topics the transcripts organise themselves into. Nobody assigned them; they emerge from what is actually said.</p></div>
+      <p>Twelve topics the conversations organise themselves into, found in what is actually said.</p></div>
     <div class="tiles" id="tiles"></div>
   </div></section>
 
@@ -467,10 +467,10 @@ async function ask(){
     LAST = new Set([...groups.keys()].map(id => (EPBYID[id]||{}).id).filter(Boolean));
     const cite = (x) => `<a class="src" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.episode)} at ${esc(x.timestamp)} <span aria-hidden="true">↗</span></a>`;
     const points = (d.points||[]).length ? `<div class="panel"><h2>What the transcripts say</h2><p class="sub2">The closest sentences, quoted exactly and not rewritten.</p>${d.points.map(x => `<div class="pt"><q>${esc(x.text)}</q>${cite(x)}</div>`).join('')}</div>` : '';
-    const cues = (d.cues||[]).length ? `<div class="panel"><h2>Protocol cues</h2><p class="sub2">Lines that give an instruction with a number. Read the full passage before acting.</p>${d.cues.map(x => `<div class="pt">${(x.quantities||[]).map(t => `<span class="qty">${esc(t)}</span>`).join('')}<q>${esc(x.text)}</q>${cite(x)}${x.caution?'<p class="caution">Health information, not medical advice. Check with a physician before changing anything you take, ingest or inject.</p>':''}</div>`).join('')}</div>` : '';
+    const cues = (d.cues||[]).length ? `<div class="panel"><h2>Protocol cues</h2><p class="sub2">Lines that give an instruction with a number. Read the full conversation before acting.</p>${d.cues.map(x => `<div class="pt">${(x.quantities||[]).map(t => `<span class="qty">${esc(t)}</span>`).join('')}<q>${esc(x.text)}</q>${cite(x)}${x.caution?'<p class="caution">Health information, not medical advice. Check with a physician before changing anything you take, ingest or inject.</p>':''}</div>`).join('')}</div>` : '';
     box.innerHTML = (points||cues ? `<div class="aside">${points}${cues}</div>` : '')
-      + `<div class="res-bar"><h2>${d.hits.length} passages from ${groups.size} episodes</h2><span>for "${esc(q)}"</span></div>`
-      + `<p class="order">Best match first. Passages from the same episode are grouped under it, in the order they appear in the video.</p>`
+      + `<div class="res-bar"><h2>${d.hits.length} conversations from ${groups.size} episode${groups.size===1?'':'s'}</h2><span>for "${esc(q)}"</span></div>`
+      + `<p class="order">Best match first. Conversations from the same episode are grouped under it, in the order they appear in the video.</p>`
       + [...groups.entries()].map(([id, hs], i) => {
         const ep = EPBYID[id] || {}, tops = (EPTOP[ep.id]||[]).slice(0,2);
         hs.sort((a,b) => secs(a.timestamp) - secs(b.timestamp));

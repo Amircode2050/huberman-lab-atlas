@@ -6,7 +6,7 @@
 
 Every episode is split into short timestamped passages and indexed by meaning. Ask a question in plain language and you get the exact relevant conversations back, grouped by episode, each with a link that opens the video at the second it discusses your topic. Runs entirely locally: no account, no cloud, no bs.
 
-Not affiliated with or endorsed by Andrew Huberman, Huberman Lab or Scicomm Media. Educational tool only to connect your to this great resource, not medical advice.
+Not affiliated with or endorsed by Andrew Huberman, Huberman Lab or Scicomm Media. Educational tool only, to connect you to this great resource; not medical advice.
 
 **New here?** Read the [step-by-step guide](GUIDE.md).
 
@@ -45,7 +45,7 @@ When the show publishes new episodes, run one command:
 python update.py
 ```
 
-It fetches only what is new, numbers it, embeds only the new files, rebuilds the graph and the map, and refreshes the notes. Then restart `huberman_agent.py`. Existing episode numbers never change; new ones continue from the last (H423 and on).
+It fetches only what is new, numbers it, embeds only the new files, rebuilds the graph and the map, and refreshes the notes. Then restart `huberman_agent.py`. Existing episode numbers never change; new ones continue from the last (H442 and on).
 
 Windows users can double-click `run_agent.bat`; macOS and Linux can use `run_agent.sh`. `python build_exe.py` makes a single-file Windows build in `dist/`; move it into this folder (next to `index.npy` and `graph.json`) before running it, because it reads your data from wherever the exe sits.
 
@@ -64,7 +64,7 @@ Windows users can double-click `run_agent.bat`; macOS and Linux can use `run_age
 
 **Library.** All conversations in one filterable list (by title, guest, format or topic), with a one-square-per-week strip showing how the show has been published since 2021. Interview, Essentials, AMA and guest series are marked.
 
-**Toolkit.** A bubble map of tools, compounds, neurochemicals, hormones and brain regions, sized by how many conversation discuss them. Below it, a grid of what is discussed together; select a cell to see those episodes. Each tool opens with a chart of mentions per year.
+**Toolkit.** A bubble map of tools, compounds, neurochemicals, hormones and brain regions, sized by how many conversations discuss them. Below it, a grid of what is discussed together; select a cell to see those episodes. Each tool opens with a chart of mentions per year.
 
 **Episode page.** Select any episode anywhere to see its topic mix, the tools it discusses, similar episodes, and a chapter list that jumps to the right moment in the video.
 
@@ -79,7 +79,7 @@ A light/dark switch sits in the header.
 
 ## Use it from your AI coding agents
 
-To use it in your AI coding agent, place the `huberman-lab-skill` folder in your skills directory, point `HUBERMAN_CORPUS` at the folder where you built this corpus, and ask your coding agent a question with `/huberman-lab`. with two rules built in: never fabricate a quote, and always treat protocols as health information, not medical advice.
+To use it in your AI coding agent, place the `huberman-lab-skill` folder in your skills directory, point `HUBERMAN_CORPUS` at the folder where you built this corpus, and ask your coding agent a question with `/huberman-lab`. It has two rules built in: never fabricate a quote, and always treat protocols as health information, not medical advice.
 
 ## Files
 
@@ -103,7 +103,7 @@ To use it in your AI coding agent, place the `huberman-lab-skill` folder in your
 
 ## Credits
 
-Publicly available Huberman Podcast. The repo doesn't provide any access to copyrighted material or full transcripts to protect the right of the content owner. 
+Built on the publicly available Huberman Lab Podcast. The repo doesn't provide any access to copyrighted material or full transcripts, to protect the rights of the content owner. 
 
 Interface design uses the Black theme of the [Lantern design system](https://github.com/Amircode2050/lantern-design-system) (jet near-black ground, one gold light). Interface photography from Unsplash (free licence). Typefaces Space Grotesk, Inter and JetBrains Mono (SIL Open Font License).
 
