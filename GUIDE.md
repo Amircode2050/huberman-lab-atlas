@@ -9,7 +9,7 @@ A walk through every screen, with the questions to try first. Two ways in:
 
 ## 1. Ask
 
-Type a question the way you would say it out loud, then press Enter. Good first questions:
+Type a question the way you would think of finding a solution, then press Enter. Here are some good first questions you can try or model your questions around:
 
 - How does morning sunlight affect sleep?
 - What is the best way to use cold exposure?
@@ -23,26 +23,26 @@ Describe the idea, not a keyword. "How light timing shifts the body clock" works
 
 ![Passages grouped by episode](assets/ask-results.jpg)
 
-- **Passages**: up to 20, best match first. Passages from the same episode are grouped under one heading and follow the order of the video, so an episode never appears twice.
-- **Watch at 00:48:54**: opens the video at the second the passage starts.
+- **Conversations**: up to 20, best match first. Conversations from the same episode are grouped under one heading and follow the order of the video, so an episode never appears twice.
+- **Watch at 00:48:54**: opens the video at the second the conversation starts.
 - **Match bar**: similarity to your question, from 0 to 1. Under 0.3 usually means the show says little about it.
 - **Topic chips** under each title jump to that topic.
 - Click an episode title to open its page (section 7).
 
 ### What the transcripts say, and Protocol cues
 
-Above the passages are two panels.
+Above the conversations are two panels.
 
 ![Protocol cues](assets/protocol-cues.jpg)
 
 - **What the transcripts say** quotes the three closest sentences exactly. Nothing is rewritten or summarised.
-- **Protocol cues** pull out lines that give an instruction with a number, such as minutes, degrees or doses, with the quantity highlighted. Lines that mention a supplement, drug or hormone carry a reminder: health information, not medical advice. Read the full passage before acting.
+- **Protocol cues** pull out lines that give an instruction with a number, such as minutes, degrees or doses, with the quantity highlighted. Lines that mention a supplement, drug or hormone carry a reminder: health information, not medical advice. Read the full conversation before acting.
 
 ## 2. Topics
 
 ![Topics](assets/topics.jpg)
 
-Twelve topics that the transcripts organise themselves into (nobody assigned them). Each tile shows its keywords and how many episodes belong to it. Select a tile to see the closest episodes, nearest first.
+Twelve topics that the transcripts organise themselves into: Each tile shows its keywords and how many episodes belong to it. Select a tile to see the closest episodes, nearest first.
 
 ![A topic](assets/topic.jpg)
 
