@@ -10,6 +10,13 @@ import glob, json, os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "docs")
+# Visit counts for the hosted playground only (cookie-free); the app on your machine sends nothing.
+VISITS = (
+    '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+    'data-cf-beacon=\'{"token": "0fef29760047458b9fe12c023ad04f68"}\'></script>\n'
+    '<script defer src="https://cloud.umami.is/script.js" '
+    'data-website-id="1b4e89b7-f12b-4b02-b017-5a292566b1e2"></script>\n'
+)
 shutil.rmtree(OUT, ignore_errors=True)
 shutil.copytree(os.path.join(HERE, "static"), os.path.join(OUT, "static"))
 os.makedirs(os.path.join(OUT, "data"))
@@ -33,6 +40,7 @@ json.dump(chap, open(os.path.join(OUT, "data", "chapters.json"), "w", encoding="
 html = open(os.path.join(HERE, "static", "index.html"), encoding="utf-8").read()
 html = html.replace("/static/", "static/").replace('href="/"', 'href="./"')
 html = html.replace("<head>", '<head>\n<script src="playground.js"></script>', 1)
+html = html.replace("</body>", VISITS + "</body>", 1)
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
 os.remove(os.path.join(OUT, "static", "index.html"))
 shutil.copy(os.path.join(HERE, "playground.js"), OUT)

@@ -2,7 +2,7 @@
 
 A walk through every screen, with the questions to try first. Two ways in:
 
-- **The playground** (no install): https://amircode2050.github.io/huberman-lab-atlas/ browses the topics, the map, the library and the toolkit, and searches episode titles, guests and chapter headings.
+- **The playground** (no install): https://amirrahdari.com/huberman-lab-atlas/ browses the topics, the map, the library and the toolkit, and searches episode titles, guests and chapter headings.
 - **The full Atlas** (on your machine): searches the words of every transcript by meaning. The steps are in the [README](README.md#install-and-run).
 
 ![The Ask screen](assets/ask.jpg)

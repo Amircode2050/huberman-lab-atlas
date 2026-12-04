@@ -10,7 +10,7 @@ Not affiliated with or endorsed by Andrew Huberman, Huberman Lab or Scicomm Medi
 
 **New here?** Read the [step-by-step guide](GUIDE.md).
 
-**Try it online:** [the playground](https://amircode2050.github.io/huberman-lab-atlas/) runs in your browser with no install. It browses every topic, the map, the library and the toolkit, and searches episode titles, guests and headings. For full search by meaning, run the Atlas on your own machine.
+**Try it online:** [the playground](https://amirrahdari.com/huberman-lab-atlas/) runs in your browser with no install. It browses every topic, the map, the library and the toolkit, and searches episode titles, guests and headings. For full search by meaning, run the Atlas on your own machine.
 
 ## A look around
 
