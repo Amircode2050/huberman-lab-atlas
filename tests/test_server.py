@@ -59,6 +59,17 @@ def test_bad_input_is_refused_promptly():
     assert req("/api/ask", "POST", headers={"Content-Length": "-1"})[0] == 501           # no POST endpoint
 
 
+def test_failed_search_returns_a_clean_error():
+    def broken(q, k):
+        raise RuntimeError("C:/private/path")
+    good, agent.search_query = agent.search_query, broken
+    try:
+        status, _, body = req("/api/ask?q=sleep")
+    finally:
+        agent.search_query = good
+    assert status == 500 and b"Search failed" in body and b"private" not in body
+
+
 def test_every_response_says_nosniff():
     for path in ("/", "/api/meta", "/nothing-here", "/api/ask?k=abc"):
         assert req(path)[1] == "nosniff", path

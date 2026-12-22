@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-dRxL9OTXY5K10NImpBBdoD9NPh5oB3JjpoOqsG6d2mM=' https://static.cloudflareinsights.com https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-X5JEoh2UxJicm9FkNyzGBShh/m8qXpsSOlUzJ2iUrVo=' https://static.cloudflareinsights.com https://cloud.umami.is; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is; object-src 'none'; base-uri 'self'; form-action 'self'">
 <script src="playground.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -464,6 +464,7 @@ async function ask(){
   box.scrollIntoView({behavior:'smooth', block:'start'});
   try{
     const r = await fetch('/api/ask?q='+encodeURIComponent(q)+'&k=20'); const d = await r.json();
+    if (d.error){ box.innerHTML = `<div class="note"><h3>The search did not run.</h3><p>Something went wrong on this machine. The terminal window running the Atlas shows the details.</p></div>`; return; }
     if (!d.hits || !d.hits.length){ box.innerHTML = `<div class="note"><h3>Nothing close enough.</h3><p>Try describing the idea instead of a keyword, for example "how light timing shifts the body clock".</p></div>`; return; }
     const groups = new Map();
     d.hits.forEach(h => { (groups.get(h.episode) || groups.set(h.episode, []).get(h.episode)).push(h); });

@@ -2,8 +2,10 @@
 
 ## Reporting a problem
 
-Please do not post the details of a security problem in a public issue. Open an
-issue that only asks for a private contact, and the details can follow there.
+Please do not post security problems in a public issue. Report them privately on
+GitHub: open the repository's **Security** tab and choose **Report a
+vulnerability**, or use
+[this form](https://github.com/Amircode2050/huberman-lab-atlas/security/advisories/new).
 Fixes are made on the latest version only.
 
 ## The app on your machine

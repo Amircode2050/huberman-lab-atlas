@@ -462,6 +462,7 @@ async function ask(){
   box.scrollIntoView({behavior:'smooth', block:'start'});
   try{
     const r = await fetch('/api/ask?q='+encodeURIComponent(q)+'&k=20'); const d = await r.json();
+    if (d.error){ box.innerHTML = `<div class="note"><h3>The search did not run.</h3><p>Something went wrong on this machine. The terminal window running the Atlas shows the details.</p></div>`; return; }
     if (!d.hits || !d.hits.length){ box.innerHTML = `<div class="note"><h3>Nothing close enough.</h3><p>Try describing the idea instead of a keyword, for example "how light timing shifts the body clock".</p></div>`; return; }
     const groups = new Map();
     d.hits.forEach(h => { (groups.get(h.episode) || groups.set(h.episode, []).get(h.episode)).push(h); });

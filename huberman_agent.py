@@ -205,7 +205,12 @@ class Handler(BaseHTTPRequestHandler):
                 k = max(1, min(40, int(qs.get("k", ["20"])[0])))
             except ValueError:
                 return self.respond_text("k must be a whole number", 400)
-            self.respond_json(search_query(q, k))
+            try:
+                result = search_query(q, k)
+            except Exception as e:
+                print(f"  /api/ask failed: {type(e).__name__}: {e}")
+                return self.respond_json({"error": "Search failed. See the terminal for details."}, 500)
+            self.respond_json(result)
         elif path == "/api/episode":
             self.respond_json(episode_detail(qs.get("id", [""])[0]))
         elif path == "/api/map":
@@ -245,8 +250,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(html.encode("utf-8"))
 
-    def respond_json(self, data):
-        self.send_response(200)
+    def respond_json(self, data, status=200):
+        self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()
         self.wfile.write(json.dumps(data, ensure_ascii=False).encode("utf-8"))

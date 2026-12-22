@@ -10,7 +10,7 @@ import base64, glob, hashlib, json, os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "docs")
-# Visit counts for the hosted playground only (cookie-free); the app on your machine sends nothing.
+# Visit counts for the hosted playground only; the app on your machine sends nothing.
 VISITS = (
     '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
     'data-cf-beacon=\'{"token": "0fef29760047458b9fe12c023ad04f68"}\'></script>\n'
