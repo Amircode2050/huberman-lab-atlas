@@ -403,7 +403,9 @@ const HINTS = ['How does morning sunlight affect sleep?','What is the best way t
 let G = null, EP = [], EPBYID = {}, TOP = {}, EPTOP = {}, ENT = {}, MENT = {}, SIM = {}, EPENT = {}, LAST = new Set(), MAPXY = null;
 const TC = id => `oklch(0.78 0.12 ${(+id)*30+20})`;
 const secs = t => (t||'0:0:0').split(':').reduce((a,x) => a*60 + (+x||0), 0);
-const ytAt = (url, ts) => url + (url.includes('?') ? '&' : '?') + 't=' + secs(ts) + 's';
+// Links come from data files; only web addresses may reach an href (no javascript: and the like).
+const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : '';
+const ytAt = (url, ts) => (url = safeUrl(url)) && url + (url.includes('?') ? '&' : '?') + 't=' + secs(ts) + 's';
 
 /* theme */
 try{ const t = localStorage.getItem('atlas-theme'); if(t) document.documentElement.dataset.theme = t; }catch(e){}
@@ -464,7 +466,7 @@ async function ask(){
     const groups = new Map();
     d.hits.forEach(h => { (groups.get(h.episode) || groups.set(h.episode, []).get(h.episode)).push(h); });
     LAST = new Set([...groups.keys()].map(id => (EPBYID[id]||{}).id).filter(Boolean));
-    const cite = (x) => `<a class="src" href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.episode)} at ${esc(x.timestamp)} <span aria-hidden="true">↗</span></a>`;
+    const cite = (x) => `<a class="src" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">${esc(x.episode)} at ${esc(x.timestamp)} <span aria-hidden="true">↗</span></a>`;
     const points = (d.points||[]).length ? `<div class="panel"><h2>What the transcripts say</h2><p class="sub2">The closest sentences, quoted exactly and not rewritten.</p>${d.points.map(x => `<div class="pt"><q>${esc(x.text)}</q>${cite(x)}</div>`).join('')}</div>` : '';
     const cues = (d.cues||[]).length ? `<div class="panel"><h2>Protocol cues</h2><p class="sub2">Lines that give an instruction with a number. Read the full conversation before acting.</p>${d.cues.map(x => `<div class="pt">${(x.quantities||[]).map(t => `<span class="qty">${esc(t)}</span>`).join('')}<q>${esc(x.text)}</q>${cite(x)}${x.caution?'<p class="caution">Health information, not medical advice. Check with a physician before changing anything you take, ingest or inject.</p>':''}</div>`).join('')}</div>` : '';
     box.innerHTML = (points||cues ? `<div class="aside">${points}${cues}</div>` : '')
@@ -480,7 +482,7 @@ async function ask(){
           ${hs.map(h => { const pct = Math.max(6, Math.min(100, Math.round((h.score-0.25)/0.5*100)));
             return `<div class="psg"><div class="when mono" style="color:var(--accent-fg);font-weight:500;font-size:15px">${esc(h.timestamp)}<small>in the episode</small></div>
               <div><blockquote>${esc(h.text)}</blockquote><div class="foot">
-                <a class="btn" href="${esc(h.link)}" target="_blank" rel="noopener">Watch at ${esc(h.timestamp)}
+                <a class="btn" href="${esc(safeUrl(h.link))}" target="_blank" rel="noopener">Watch at ${esc(h.timestamp)}
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
                 <span class="rel" title="Similarity to your question">match <i><b style="width:${pct}%"></b></i>${h.score.toFixed(2)}</span></div></div></div>`; }).join('')}
         </article>`; }).join('');
@@ -504,7 +506,7 @@ function drawTopics(){
     </button>`).join('');
   tiles.onclick = e => { const b = e.target.closest('[data-open]'); if (b) openTopic(b.dataset.open); };
 }
-function epRow(e, extra=''){ return `<a class="row" href="${esc(e.youtube)}" data-ep="${esc(e.episode)}">
+function epRow(e, extra=''){ return `<a class="row" href="${esc(safeUrl(e.youtube))}" data-ep="${esc(e.episode)}">
   <span class="n">${esc(e.episode)}</span><span class="d">${esc(e.date)}</span>
   <span class="t">${esc(e.title)}<small>${esc(e.guest||'Andrew Huberman')}</small></span><span class="k">${extra}</span></a>`; }
 function openDlg(title, sub, art, eps, years){
@@ -527,7 +529,7 @@ function drawStrip(){
   EP.forEach(e => { const d = new Date(e.date+'T00:00:00'), y = d.getFullYear(), j = new Date(y,0,1), w = Math.min(51, Math.floor((d-j)/604800000)); ((by[y] ||= {})[w] ||= []).push(e); });
   const yrs = Object.keys(by).sort().reverse();
   el.innerHTML = yrs.map(y => `<div class="yr"><span>${y}</span>${Array.from({length:52}, (_,w) => { const a = by[y][w]; if(!a) return '<i class="w"></i>';
-    const e = a[0]; return `<a class="w" data-k="${e.kind}" href="${esc(e.youtube)}" target="_blank" rel="noopener" title="${esc(e.episode+': '+e.title+(a.length>1?' (+'+(a.length-1)+' more)':''))}"></a>`; }).join('')}</div>`).join('')
+    const e = a[0]; return `<a class="w" data-k="${e.kind}" href="${esc(safeUrl(e.youtube))}" target="_blank" rel="noopener" title="${esc(e.episode+': '+e.title+(a.length>1?' (+'+(a.length-1)+' more)':''))}"></a>`; }).join('')}</div>`).join('')
     + '<div class="key"><span><i style="background:var(--pale-200)"></i>Interview</span><span><i style="background:var(--support-400)"></i>Essentials</span><span><i style="background:var(--accent-fg)"></i>AMA</span><span><i style="background:var(--ok)"></i>Guest series</span><span>One square per week</span></div>';
 }
 function drawLibrary(){
@@ -628,7 +630,7 @@ async function openEpisode(e){
   const tot = tops.reduce((a,[,w]) => a+w, 0) || 1; let off = 0;
   const arcs = tops.map(([id,w]) => { const f = w/tot, c = `<circle r="38" cx="50" cy="50" fill="none" stroke="${TC(id)}" stroke-width="16" stroke-dasharray="${(f*238.76).toFixed(1)} 238.76" stroke-dashoffset="${(-off*238.76).toFixed(1)}" transform="rotate(-90 50 50)"/>`; off += f; return c; }).join('');
   $('#dlg-b').innerHTML = `<div class="dpad">
-    <p style="margin-bottom:14px"><a class="btn accent" href="${esc(e.youtube)}" target="_blank" rel="noopener">Watch the episode <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
+    <p style="margin-bottom:14px"><a class="btn accent" href="${esc(safeUrl(e.youtube))}" target="_blank" rel="noopener">Watch the episode <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
     <h3>What it covers</h3>
     <div class="mix"><svg width="110" height="110" viewBox="0 0 100 100" role="img" aria-label="Topic mix">${arcs}</svg>
       <ul>${tops.map(([id,w]) => `<li><i style="background:${TC(id)}"></i><button class="tag" data-topic="${id}">${esc(TOP[id].label)}</button><span class="mono" style="color:var(--text-3)">${Math.round(w/tot*100)}%</span></li>`).join('')}</ul></div>
@@ -656,8 +658,9 @@ function drawMap(){
     $('#m-gu').onclick = () => { MODE = 'gu'; paintMap(); };
     $('#m-clear').onclick = () => { LAST = new Set(); paintMap(); };
     const tip = $('#tip'), box = $('.mapbox');
-    $('#map').addEventListener('pointermove', ev => { const c = ev.target.closest('[data-tip]'); if (!c){ tip.style.opacity = 0; return; }
-      const r = box.getBoundingClientRect(); tip.innerHTML = c.dataset.tip; tip.style.opacity = 1;
+    $('#map').addEventListener('pointermove', ev => { const c = ev.target.closest('[data-tip-body]'); if (!c){ tip.style.opacity = 0; return; }
+      const r = box.getBoundingClientRect(); const sm = document.createElement('small'); sm.textContent = c.dataset.tipHead;
+      tip.replaceChildren(sm, document.createTextNode(c.dataset.tipBody)); tip.style.opacity = 1;
       tip.style.left = Math.min(r.width - 310, ev.clientX - r.left + 14) + 'px'; tip.style.top = (ev.clientY - r.top + 14) + 'px'; });
     $('#map').addEventListener('pointerleave', () => tip.style.opacity = 0);
     $('#map').addEventListener('click', ev => { const c = ev.target.closest('[data-id]'); if(!c) return;
@@ -691,7 +694,7 @@ function paintMap(){
     if (!MAPXY){ svg.innerHTML = ''; return; }
     EP.forEach(e => { const xy = MAPXY[e.episode]; if (!xy) return; const t = (EPTOP[e.id]||[])[0]; const tid = t ? t[0] : '0';
       const off = MOFF.has(tid), on = LAST.has(e.id), x = 40 + xy[0]*920, y = 30 + xy[1]*580;
-      out += `<circle class="n" data-id="${esc(e.episode)}" data-tip="${esc('<small>'+e.episode+' · '+e.date+'</small>'+e.title)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?7:4.6}" fill="${TC(tid)}" style="opacity:${off?.06:(hl&&!on?.16:.88)}"/>`;
+      out += `<circle class="n" data-id="${esc(e.episode)}" data-tip-head="${esc(e.episode+' · '+e.date)}" data-tip-body="${esc(e.title)}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${on?7:4.6}" fill="${TC(tid)}" style="opacity:${off?.06:(hl&&!on?.16:.88)}"/>`;
       if (on) out += `<circle class="ring" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/>`; });
     $('#m-note').textContent = hl ? `${LAST.size} episodes from your last search are highlighted.` : 'Each dot is an episode, coloured by its main topic. Search on the Ask page, then come back to see where the answers sit.';
   } else {
@@ -699,7 +702,7 @@ function paintMap(){
     list.forEach(g => Object.entries(g.w).sort((a,b) => b[1]-a[1]).slice(0,2).forEach(([t]) => { out += `<line x1="${g.x.toFixed(1)}" y1="${g.y.toFixed(1)}" x2="${anchors[t][0].toFixed(1)}" y2="${anchors[t][1].toFixed(1)}"/>`; }));
     Object.entries(anchors).forEach(([t,[x,y]]) => { out += `<circle cx="${x}" cy="${y}" r="9" fill="${TC(t)}" style="opacity:${MOFF.has(t)?.1:1}"/><text class="tlab" x="${x}" y="${y+(y<320?-16:26)}" fill="${TC(t)}">${esc(TOP[t].label.split(',')[0].split(' & ')[0])}</text>`; });
     list.forEach(g => { const top = Object.entries(g.w).sort((a,b) => b[1]-a[1])[0][0], on = g.eps.some(e => LAST.has(e.id));
-      out += `<circle class="n" data-id="g:${esc(g.name)}" data-tip="${esc('<small>'+g.eps.length+' episode'+(g.eps.length>1?'s':'')+'</small>'+g.name)}" cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="${g.r.toFixed(1)}" fill="${TC(top)}" style="opacity:${MOFF.has(top)?.06:(hl&&!on?.16:.9)}"/>`;
+      out += `<circle class="n" data-id="g:${esc(g.name)}" data-tip-head="${esc(g.eps.length+' episode'+(g.eps.length>1?'s':''))}" data-tip-body="${esc(g.name)}" cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="${g.r.toFixed(1)}" fill="${TC(top)}" style="opacity:${MOFF.has(top)?.06:(hl&&!on?.16:.9)}"/>`;
       if (on) out += `<circle class="ring" cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="${(g.r+5).toFixed(1)}"/>`;
       if (g.eps.length >= 3) out += `<text class="lab" x="${g.x.toFixed(1)}" y="${(g.y+g.r+13).toFixed(1)}">${esc(g.name.split(' ').slice(-1)[0])}</text>`; });
     $('#m-note').textContent = 'Each dot is a guest, pulled toward the topics their episodes cover. Guests between two topics are the bridges. Bigger means more episodes.';

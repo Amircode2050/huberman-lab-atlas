@@ -45,6 +45,7 @@
     const h = document.getElementById('hints');
     if (h) h.insertAdjacentHTML('afterend', '<p class="order" style="margin-top:14px">Playground: this page searches episode titles, guests and headings. For full search by meaning, run the Atlas on your own machine (see the README).</p>');
     const f = document.querySelector('footer .wrap span:last-child');
-    if (f) f.textContent = 'Playground edition. The full app runs locally.';
+    // Must stay in step with the counters build_site.py adds to this page.
+    if (f) f.textContent = 'Playground edition. The full app runs locally. Visits to this page are counted by Cloudflare Web Analytics and Umami.';
   });
 })();

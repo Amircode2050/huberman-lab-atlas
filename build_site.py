@@ -6,7 +6,7 @@ Copies the app's static files, the graph and the map, and extracts chapter
 headings (not transcript text) from the episode files. Run after build_graph.py
 and build_map.py:  python build_site.py
 """
-import glob, json, os, re, shutil
+import base64, glob, hashlib, json, os, re, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "docs")
@@ -39,7 +39,19 @@ json.dump(chap, open(os.path.join(OUT, "data", "chapters.json"), "w", encoding="
 
 html = open(os.path.join(HERE, "static", "index.html"), encoding="utf-8").read()
 html = html.replace("/static/", "static/").replace('href="/"', 'href="./"')
-html = html.replace("<head>", '<head>\n<script src="playground.js"></script>', 1)
+# Hosted page only. The page's one inline script is allowed by its hash, so an injected
+# inline script will not run; inline styles stay allowed because the page relies on them.
+# Third-party scripts are limited to the two counters above and the hosts they report to.
+inline = re.findall(r"<script>(.*?)</script>", html, re.S)
+assert len(inline) == 1, "expected exactly one inline script"
+sha = base64.b64encode(hashlib.sha256(inline[0].encode("utf-8")).digest()).decode()
+CSP = ("default-src 'self'; "
+       f"script-src 'self' 'sha256-{sha}' https://static.cloudflareinsights.com https://cloud.umami.is; "
+       "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; "
+       "connect-src 'self' https://cloudflareinsights.com https://cloud.umami.is https://gateway.umami.is; "
+       "object-src 'none'; base-uri 'self'; form-action 'self'")
+html = html.replace("<head>", f'<head>\n<meta http-equiv="Content-Security-Policy" content="{CSP}">'
+                    '\n<script src="playground.js"></script>', 1)
 html = html.replace("</body>", VISITS + "</body>", 1)
 open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(html)
 os.remove(os.path.join(OUT, "static", "index.html"))
