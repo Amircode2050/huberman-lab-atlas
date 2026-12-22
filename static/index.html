@@ -44,12 +44,12 @@ nav.tabs::-webkit-scrollbar{display:none}
 
 /* hero */
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
-.hero .art{position:absolute;inset:0 0 0 30%;pointer-events:none;overflow:hidden}
+/* One filament per episode, longer when more episodes are related; the gold ray is sleep and circadian rhythm. */
+.hero .art{position:absolute;inset:0 0 0 30%;pointer-events:none;background:url(/static/photos/hero-dark.jpg) 15% 48%/cover}
+[data-theme=light] .hero .art{background-image:url(/static/photos/hero-light.jpg)}
 .hero .art::after{content:"";position:absolute;inset:0;background:
-  linear-gradient(90deg,var(--bg) 0,color-mix(in oklab,var(--bg) 55%,transparent) 28%,transparent 62%),
-  linear-gradient(0deg,var(--bg) 0,transparent 30%),
-  linear-gradient(135deg,color-mix(in oklab,var(--core) 38%,transparent),color-mix(in oklab,var(--ground-900) 40%,transparent))}
-.hero .art img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:saturate(.8);display:block}
+  linear-gradient(90deg,var(--bg) 0,color-mix(in oklab,var(--bg) 72%,transparent) 26%,transparent 46%),
+  linear-gradient(0deg,var(--bg) 0,transparent 16%)}
 .hero .copy{position:relative;padding:clamp(40px,8vw,104px) 0 clamp(36px,6vw,72px);max-width:660px}
 .hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem);line-height:1.02;letter-spacing:-.025em}
 .hero .answer{margin-top:20px;font:500 clamp(1.05rem,1.6vw,1.3rem)/1.4 var(--font-sans);color:var(--accent-fg);max-width:46ch}
@@ -104,8 +104,7 @@ button.tag:hover{border-color:var(--pale-300);color:var(--text)}
 .tile{display:flex;flex-direction:column;text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;padding:0;transition:border-color .25s,transform .35s var(--ease);animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*40ms)}
 .tile:hover{border-color:var(--pale-300);transform:translateY(-3px)}
 .tile .pic{height:150px;position:relative;overflow:hidden;background:var(--ground-950);border-bottom:1px solid var(--border)}
-.tile .pic img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) contrast(1.02);transition:transform .6s var(--ease)}
-.tile .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in oklab,var(--core) 28%,transparent),color-mix(in oklab,var(--ground-950) 45%,transparent))}
+.tile .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
 .tile:hover .pic img{transform:scale(1.05)}
 .tile .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .tile h3{font-size:1.2rem;line-height:1.2}
@@ -160,9 +159,6 @@ dialog[open]{animation:rise .35s var(--ease) both;display:flex;flex-direction:co
 .btn{background:var(--surface-2);border:1px solid var(--border);color:var(--text)}
 .btn:hover{background:var(--core-800)}
 .btn.accent{background:var(--accent-fg);color:var(--on-accent);border-color:transparent}
-.hero .art img,.tile .pic img{filter:grayscale(.55) contrast(1.05)}
-.hero .art::after{background:linear-gradient(90deg,var(--bg) 0,color-mix(in oklab,var(--bg) 55%,transparent) 28%,transparent 62%),linear-gradient(0deg,var(--bg) 0,transparent 30%),linear-gradient(135deg,color-mix(in oklab,var(--accent-400) 14%,transparent),transparent 60%)}
-.tile .pic::after{background:linear-gradient(180deg,color-mix(in oklab,var(--accent-400) 10%,transparent),color-mix(in oklab,var(--ground-950) 50%,transparent))}
 /* toolkit viz */
 .legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 .legend .chip{gap:8px}
@@ -282,7 +278,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes sheen{to{background-position:-200% 0}}
 @media (max-width:900px){
-  .hero .art{inset:0;opacity:.3}
+  .hero .art{inset:0;opacity:.4;background-position:28% 48%}
   .result{grid-template-columns:1fr}
   .when{display:flex;gap:10px;align-items:baseline}
   .when small{margin:0}
@@ -320,7 +316,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-betw
 <main id="main">
   <section class="view" id="v-ask" aria-labelledby="t-ask">
     <div class="hero">
-      <div class="art" aria-hidden="true"><img src="/static/photos/hero.jpg" alt=""></div>
+      <div class="art" aria-hidden="true"></div>
       <div class="wrap"><div class="copy">
         <h1>What do you want to know?</h1>
         <p class="answer">Ask in plain language. Every answer opens the video at the second it discusses your topic.</p>
