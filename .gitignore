@@ -2,6 +2,7 @@
 *.md
 !README.md
 !GUIDE.md
+!SECURITY.md
 
 # Embeddings and index (contains full text from index_meta.json)
 index.npy

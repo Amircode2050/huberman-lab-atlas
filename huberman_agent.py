@@ -20,6 +20,19 @@ ASSETS = getattr(sys, "_MEIPASS", HERE)
 INDEX_PATH = os.path.join(HERE, "index.npy")
 META_PATH = os.path.join(HERE, "index_meta.json")
 GRAPH_PATH = os.path.join(HERE, "graph.json")
+PORT = 8766
+
+
+def allow_port(port):
+    """Only this machine's own page, on the port actually served, may talk to the server."""
+    global ALLOWED_HOSTS, ALLOWED_ORIGINS
+    hosts = {"localhost", "127.0.0.1", "[::1]"}
+    # Browsers leave the port out of Host and Origin when it is the default one.
+    ALLOWED_HOSTS = {f"{h}:{port}" for h in hosts} | (hosts if port == 80 else set())
+    ALLOWED_ORIGINS = {"http://" + h for h in ALLOWED_HOSTS}
+
+
+allow_port(PORT)
 
 _index = None
 _meta = None
@@ -72,7 +85,9 @@ def search_query(q, k=8):
     try:
         out.update(extract(q, qv, hits))
     except Exception as e:  # extraction is a bonus; never break search
-        out.update({"points": [], "cues": [], "extract_error": str(e)})
+        # Exception text can carry local paths: print it here, never send it to the page.
+        print(f"  extract failed: {type(e).__name__}: {e}")
+        out.update({"points": [], "cues": []})
     return out
 
 
@@ -156,7 +171,26 @@ def episode_detail(ep_id):
 
 
 class Handler(BaseHTTPRequestHandler):
+    def _local(self):
+        """Reject requests that did not come from this machine's own page.
+
+        Binding to 127.0.0.1 stops remote connections but not the browser: any
+        site you visit while this runs can send requests to localhost, and a
+        domain that rebinds to 127.0.0.1 becomes same-origin and could read the
+        replies. Checking Host (and Origin, when sent) closes both.
+        """
+        if (self.headers.get("Host") or "").strip() not in ALLOWED_HOSTS:
+            return False
+        origin = self.headers.get("Origin")
+        return not origin or origin in ALLOWED_ORIGINS
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        super().end_headers()
+
     def do_GET(self):
+        if not self._local():
+            return self.respond_text("Forbidden", 403)
         load_index()
         path = urlparse(self.path).path
         qs = parse_qs(urlparse(self.path).query)
@@ -166,9 +200,17 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/meta":
             self.respond_json({"title": "Huberman Lab Atlas", "episodes": len(set(m.get("episode") for m in _meta))})
         elif path == "/api/ask":
-            q = qs.get("q", [""])[0]
-            k = max(1, min(40, int(qs.get("k", ["20"])[0])))
-            self.respond_json(search_query(q, k))
+            q = qs.get("q", [""])[0][:500]
+            try:
+                k = max(1, min(40, int(qs.get("k", ["20"])[0])))
+            except ValueError:
+                return self.respond_text("k must be a whole number", 400)
+            try:
+                result = search_query(q, k)
+            except Exception as e:
+                print(f"  /api/ask failed: {type(e).__name__}: {e}")
+                return self.respond_json({"error": "Search failed. See the terminal for details."}, 500)
+            self.respond_json(result)
         elif path == "/api/episode":
             self.respond_json(episode_detail(qs.get("id", [""])[0]))
         elif path == "/api/map":
@@ -183,18 +225,6 @@ class Handler(BaseHTTPRequestHandler):
                 self.respond_json({})
         elif path.startswith("/static/"):
             self.send_static(path[len("/static/"):])
-        else:
-            self.respond_text("Not found", 404)
-
-    def do_POST(self):
-        load_index()
-        path = urlparse(self.path).path
-        if path == "/api/ask":
-            length = int(self.headers.get("Content-Length", 0))
-            body = self.rfile.read(length).decode()
-            data = json.loads(body)
-            result = search_query(data.get("q", ""), max(1, min(40, int(data.get("k", 8)))))
-            self.respond_json(result)
         else:
             self.respond_text("Not found", 404)
 
@@ -220,8 +250,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(html.encode("utf-8"))
 
-    def respond_json(self, data):
-        self.send_response(200)
+    def respond_json(self, data, status=200):
+        self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()
         self.wfile.write(json.dumps(data, ensure_ascii=False).encode("utf-8"))
@@ -238,8 +268,9 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--port", type=int, default=8766)
+    ap.add_argument("--port", type=int, default=PORT)
     a = ap.parse_args()
+    allow_port(a.port)
 
     threading.Thread(target=lambda: (load_index(), __import__("ask_huberman").embed(["warm up"])), daemon=True).start()
     server = HTTPServer(("127.0.0.1", a.port), Handler)
