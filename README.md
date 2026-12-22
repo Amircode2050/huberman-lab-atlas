@@ -58,7 +58,7 @@ Windows users can double-click `run_agent.bat`; macOS and Linux can use `run_age
 - **Conversations**: up to 20, best match first, grouped by episode so a single episode never appears twice. Inside an episode the conversations follow the order of the video. The match bar shows similarity to your question (0 to 1); under 0.3 usually means the show says little about it.
 - Searching for light, sleep or morning topics warms the accent colour.
 
-**Topics.** The twelve topics the conversations organize into, using our proprietary approach to knowledge graphs, with a picture, keywords and an episode count. Select one to see its closest episodes.
+**Topics.** The twelve topics the conversations organize into, using our proprietary approach to knowledge graphs, with a photo, keywords and an episode count. Select one to see its closest episodes.
 
 **Map.** Every episode as a dot, placed by meaning and coloured by main topic. After a search, your results are highlighted so you can see where in the show the answers live. Switch to **Guests** to see who bridges which topics. Hover for titles, select to open.
 
@@ -105,7 +105,7 @@ To use it in your AI coding agent, place the `huberman-lab-skill` folder in your
 
 Built on the publicly available Huberman Lab Podcast. The repo doesn't provide any access to copyrighted material or full transcripts, to protect the rights of the content owner. 
 
-Interface design uses the Black theme of the [Lantern design system](https://github.com/Amircode2050/lantern-design-system) (jet near-black ground, one gold light). The homepage and topic artwork was drawn for this project with Lantern's Black and Gold themes: the iris has one filament for each of the 441 episodes, longer when more episodes are related, and its gold ray is the sleep and circadian rhythm episodes. Typefaces Space Grotesk, Inter and JetBrains Mono (SIL Open Font License).
+Interface design uses the Black theme of the [Lantern design system](https://github.com/Amircode2050/lantern-design-system) (jet near-black ground, one gold light). Interface photography from Unsplash (free licence). Typefaces Space Grotesk, Inter and JetBrains Mono (SIL Open Font License).
 
 ## License
 
